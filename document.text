@@ -1,0 +1,87 @@
+=== DEPENDENT PACKAGES ===
+
+{
+    Package,
+    Main Purpose,
+    explication,
+}
+
+1. Database and ORM (Object-Relational Mapping)
+{
+    @nestjs/typeorm  
+    Tích hợp typeorm 
+    Module chính thức của NestJS để tích hợp ORM TypeORM vào ứng dụng. Nó giúp định nghĩa các entities (thực thể) và 
+    tương tác với database theo phong cách hướng đối tượng.
+}
+{
+    typeorm 
+    TypeORM Core
+    Thư viện ORM (Object-relational Mapper) cho TypeScript và JavaScript. Nó cho phép bạn làm việc với database bằng cách 
+    sử dụng các đối tượng và lớp thay vì viết truy vấn SQL thuần.
+}
+{
+    pg
+    PostgreSQL Driver 
+    Driver cơ sở dữ liệu (Database Driver) cho Node.js để kết nối và giao tiếp với database PostgreSQL. (Nếu bạn dùng MySQL, 
+    package tương đương là mysql12).
+}
+
+2. Real-time Communication (Giao tiếp thời gian thực)
+{
+    @nestjs/websockets,
+    Hỗ trợ websockets,
+    Module cốt lõi của NestJS để xây dựng các tính năng giao tiếp hai chiều, thời gian thực (Real-time) dựa trên WebSockets.
+}
+{
+    @nestjs/platform-socket.io,
+    Tích hợp Socket.io,
+    Bộ chuyển đổi (adapter) để sử dụng thư viện Socket.io phổ biến làm nền tảng cho WebSockets trong NestJS. 
+    Socket.io cung cấp các tính năng độ tin cậy và khả năng tương thích cao hơn WebSockets thuần túy.
+}
+
+3. Authentication, Security, và Utilities (Bảo mật & tiện ích)
+{
+    bcrypt,
+    Băm (hash) mật khẩu,
+    Thư viện mạnh mẽ được sử dụng để băm (mã hóa một chiều) mật khẩu của người dùng. Việc này là bắt buộc để bảo mật, 
+    vì bạn không bao giờ được lưu trữ mật khẩu dưới dạng văn bản thuần (plain text)
+}
+{
+    jsonwebtoken,
+    Tạo và xác thực JWT,
+    Thư viện để tạo ra và xác thực JSON Web Tokens (JWTs). JWT là phương pháp tiêu chuẩn để xác thực người dùng sau 
+    khi đăng nhập và duy trì trạng thái phiên (session) trong các kiến trúc API RESTful/Stateless
+}
+{
+    nodemailer,
+    Gửi Email,
+    Thư viện giúp bạn dễ dàng gửi email từ ứng dụng NestJS (ví dụ: email xác nhận đăng ký, khôi phục mật khẩu)
+}
+
+4. API Documentation (Tài liệu API)
+{
+    @nestjs/swagger,
+    Tích hợp Swagger/OpenAPI,
+    Module chính thức của NestJS để tự động tạo tài liệu API tương tác dựa trên mã nguồn của bạn,
+}
+{
+    swagger-ui-express,
+    Giao diện người dùng Swagger,
+    Giao diện người dùng web để hiển thị tài liệu API được tạo bởi @nestjs/swagger một cách trực quan. Nó cho phép 
+    người dùng (và các developer khác) thử nghiệm các endpoints trực tiếp trong trình duyệt.
+}
+
+5. Data Validation & Transformation (Xác thực và Biến đổi Dữ Liệu)
+{
+    class-validator,
+    Xác thực dữ liệu,
+    Cho phép bạn sử dụng các decorators (@IsNotEmpty, @IsEmail, @MinLenght, ...) để xác thực tính hợp lệ của dữ liệu 
+    đầu vào (DTOs). Điều này cực kỳ quan trọng để bảo vệ backend khỏi dữ liệu không hợp lệ,
+}
+{
+    class-transformer,
+    Biến đổi dữ liệu,
+    Hỗ trợ chuyển đổi giữa các lớp (classes) và đối tượng JavaScript thuần túy, thường được sử dụng để 1. Chuyển đổi 
+    dữ liệu JSON từ request thành một class DTO để class-validator có thể hoạt động 2. Loại bỏ các trường nhạy cảm 
+    (ví dụ: password) khỏi đối tượng trước khi gửi response client
+}
